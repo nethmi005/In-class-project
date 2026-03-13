@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Name Input</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f172a;
+    font-family:Segoe UI, sans-serif;
+    color:white;
+}
+
+.container{
+    background:#1e293b;
+    padding:40px;
+    border-radius:15px;
+    width:340px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(0,0,0,0.6);
+}
+
+h2{
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:none;
+    margin-bottom:20px;
+    background:#0f172a;
+    color:white;
+    font-size:16px;
+}
+
+input::placeholder{
+    color:#94a3b8;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:none;
+    font-size:16px;
+    background:#22c55e;
+    color:white;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+button:hover{
+    background:#16a34a;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Type Your Name</h2>
+
+<input type="text" id="name" placeholder="Your name">
+
+<button onclick="sendName()">Continue</button>
+
+</div>
+
+<script>
+
+async function sendName(){
+
+    const name = document.getElementById("name").value;
+
+    await fetch('/api/name',{
+        method:'POST',
+        headers:{
+            'Content-Type':'application/json'
+        },
+        body: JSON.stringify({name:name})
+    });
+
+    window.location.href="hello.html";
+}
+
+</script>
+
+</body>
+</html>

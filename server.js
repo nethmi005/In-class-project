@@ -1,37 +1,31 @@
-//port config
+// port config
 const port = 3001;
-//express config
+
+// express config
 const exp = require('express');
-//config the server application
+
+// config the server application
 const app = exp();
 
+let name = "Guest";
+
 app.use(exp.json());
+app.use(exp.urlencoded({ extended: true }));
+app.use(exp.static('public'));
 
-
-
-// declare variables
-// constatnts
-let name = "Nethmi";
-let batch = "24.1";
-
-// //old way
-//app.listen(port,()=>{
-//    console.log("Server At Port: $(port)");
-//})
-
-app.get('/',(req,re)=>{
-    resizeBy.json({message:"HELLO"});
-})
-
-//my day
-app.listen(port,()=>{
-    console.log(`Server Standard At Port: ${port}./n Enter ctrl+C to stop the server`);
-    console.log(`Name:${name}`);
-    console.log(`Batch:${batch}`);
-
+// POST request
+app.post('/api/name', (req, res) => {
+    name = req.body.name;
+    res.json({ message: "Name received successfully" });
 });
 
+// GET request
+app.get('/api/hi', (req, res) => {
+    res.json({ message: `Hello ${name}` });
+});
 
-
-// // new way
-// app.listen(port);
+// start server
+app.listen(port, () => {
+    console.log(`Server is running on port ${port}`);
+    console.log("Press CTRL + C to stop the server");
+});
